@@ -291,8 +291,8 @@ const LandingPage = () => {
 
       {/* Lead Form Modal */}
       {showLeadForm && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <Card className="bg-slate-800 border-slate-700 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+          <Card className="bg-slate-800 border-slate-700 w-full max-w-2xl max-h-[90vh] overflow-y-auto relative z-50">
             <CardHeader className="border-b border-slate-700">
               <CardTitle className="text-white text-2xl">Cybersecurity Assessment Request</CardTitle>
               <CardDescription className="text-slate-300">
@@ -350,53 +350,56 @@ const LandingPage = () => {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="company_size" className="text-white">Company Size *</Label>
-                    <Select value={leadForm.company_size} onValueChange={(value) => setLeadForm(prev => ({...prev, company_size: value}))}>
-                      <SelectTrigger className="bg-slate-900/50 border-slate-600 text-white">
-                        <SelectValue placeholder="Select company size" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-slate-800 border-slate-700">
-                        <SelectItem value="startup">Startup (1-10 employees)</SelectItem>
-                        <SelectItem value="small">Small (11-50 employees)</SelectItem>
-                        <SelectItem value="medium">Medium (51-250 employees)</SelectItem>
-                        <SelectItem value="large">Large (251-1000 employees)</SelectItem>
-                        <SelectItem value="enterprise">Enterprise (1000+ employees)</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select
+                      id="company_size"
+                      value={leadForm.company_size}
+                      onChange={(e) => setLeadForm(prev => ({...prev, company_size: e.target.value}))}
+                      required
+                      className="w-full px-3 py-2 bg-slate-900/50 border border-slate-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                    >
+                      <option value="">Select company size</option>
+                      <option value="startup">Startup (1-10 employees)</option>
+                      <option value="small">Small (11-50 employees)</option>
+                      <option value="medium">Medium (51-250 employees)</option>
+                      <option value="large">Large (251-1000 employees)</option>
+                      <option value="enterprise">Enterprise (1000+ employees)</option>
+                    </select>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="industry" className="text-white">Industry *</Label>
-                    <Select value={leadForm.industry} onValueChange={(value) => setLeadForm(prev => ({...prev, industry: value}))}>
-                      <SelectTrigger className="bg-slate-900/50 border-slate-600 text-white">
-                        <SelectValue placeholder="Select industry" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-slate-800 border-slate-700">
-                        <SelectItem value="healthcare">Healthcare</SelectItem>
-                        <SelectItem value="finance">Financial Services</SelectItem>
-                        <SelectItem value="retail">Retail/E-commerce</SelectItem>
-                        <SelectItem value="manufacturing">Manufacturing</SelectItem>
-                        <SelectItem value="technology">Technology</SelectItem>
-                        <SelectItem value="education">Education</SelectItem>
-                        <SelectItem value="government">Government</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select
+                      id="industry"
+                      value={leadForm.industry}
+                      onChange={(e) => setLeadForm(prev => ({...prev, industry: e.target.value}))}
+                      required
+                      className="w-full px-3 py-2 bg-slate-900/50 border border-slate-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                    >
+                      <option value="">Select industry</option>
+                      <option value="healthcare">Healthcare</option>
+                      <option value="finance">Financial Services</option>
+                      <option value="retail">Retail/E-commerce</option>
+                      <option value="manufacturing">Manufacturing</option>
+                      <option value="technology">Technology</option>
+                      <option value="education">Education</option>
+                      <option value="government">Government</option>
+                      <option value="other">Other</option>
+                    </select>
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label className="text-white">Compliance Frameworks (Select all that apply)</Label>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {['GDPR', 'PCI DSS', 'HIPAA', 'SOX', 'ISO 27001', 'NIST'].map(framework => (
-                      <div key={framework} className="flex items-center space-x-2">
+                      <label key={framework} className="flex items-center space-x-2 cursor-pointer">
                         <input
                           type="checkbox"
-                          id={framework}
                           checked={leadForm.compliance_frameworks.includes(framework)}
                           onChange={() => handleFrameworkToggle(framework)}
-                          className="rounded border-slate-600 bg-slate-900/50"
+                          className="w-4 h-4 text-cyan-600 bg-slate-900/50 border-slate-600 rounded focus:ring-cyan-500 focus:ring-2"
                         />
-                        <Label htmlFor={framework} className="text-slate-300 text-sm">{framework}</Label>
-                      </div>
+                        <span className="text-slate-300 text-sm">{framework}</span>
+                      </label>
                     ))}
                   </div>
                 </div>
@@ -416,19 +419,20 @@ const LandingPage = () => {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="budget_range" className="text-white">Budget Range</Label>
-                    <Select value={leadForm.budget_range} onValueChange={(value) => setLeadForm(prev => ({...prev, budget_range: value}))}>
-                      <SelectTrigger className="bg-slate-900/50 border-slate-600 text-white">
-                        <SelectValue placeholder="Select budget range" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-slate-800 border-slate-700">
-                        <SelectItem value="under_10k">Under $10,000</SelectItem>
-                        <SelectItem value="10k_50k">$10,000 - $50,000</SelectItem>
-                        <SelectItem value="50k_100k">$50,000 - $100,000</SelectItem>
-                        <SelectItem value="100k_500k">$100,000 - $500,000</SelectItem>
-                        <SelectItem value="500k_plus">$500,000+</SelectItem>
-                        <SelectItem value="not_sure">Not sure yet</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select
+                      id="budget_range"
+                      value={leadForm.budget_range}
+                      onChange={(e) => setLeadForm(prev => ({...prev, budget_range: e.target.value}))}
+                      className="w-full px-3 py-2 bg-slate-900/50 border border-slate-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                    >
+                      <option value="">Select budget range</option>
+                      <option value="under_10k">Under $10,000</option>
+                      <option value="10k_50k">$10,000 - $50,000</option>
+                      <option value="50k_100k">$50,000 - $100,000</option>
+                      <option value="100k_500k">$100,000 - $500,000</option>
+                      <option value="500k_plus">$500,000+</option>
+                      <option value="not_sure">Not sure yet</option>
+                    </select>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="current_security_tools" className="text-white">Current Security Tools</Label>
